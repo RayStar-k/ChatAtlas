@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Собрать ChatAtlas",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "ChatAtlas.slnx", "--nologo"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Запустить тесты ChatAtlas",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["test", "ChatAtlas.slnx", "-c", "Release", "--nologo"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "test", "isDefault": true }
+    }
+  ]
+}

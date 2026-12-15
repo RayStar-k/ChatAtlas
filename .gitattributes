@@ -1,0 +1,13 @@
+* text=auto
+*.cs text eol=lf
+*.axaml text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+samples/**/*.txt text eol=lf
+samples/**/*.csv text eol=lf
+docs/first/demo_chat1.txt -text whitespace=cr-at-eol
+*.png binary
+*.jpg binary
+*.webm binary
+*.opus binary
+*.pdf binary

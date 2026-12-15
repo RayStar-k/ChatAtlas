@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+.ipynb_checkpoints/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db
+TestResults/
+artifacts/
+tmp/
+*.chatatlas.json
+*.zip
+*.mp4
+*.pdb

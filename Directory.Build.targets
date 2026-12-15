@@ -1,0 +1,9 @@
+<Project>
+  <!-- All executable clients and tests use the same three sample transcripts. -->
+  <ItemGroup Condition="'$(IncludeChatSamples)' == 'true'">
+    <Content Include="$(MSBuildThisFileDirectory)docs/first/demo_chat1.txt"
+             Link="samples/demo_chat1.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)samples/**/*"
+             Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

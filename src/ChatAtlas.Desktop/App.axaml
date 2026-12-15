@@ -1,0 +1,174 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ChatAtlas.Desktop.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Surface">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Hover">#F1F5F5</SolidColorBrush>
+          <SolidColorBrush x:Key="Soft">#F3F6F6</SolidColorBrush>
+          <SolidColorBrush x:Key="Line">#E3E9E8</SolidColorBrush>
+          <SolidColorBrush x:Key="Ink">#172B31</SolidColorBrush>
+          <SolidColorBrush x:Key="Muted">#596D73</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentInk">#066E5B</SolidColorBrush>
+          <SolidColorBrush x:Key="Tint">#DDF4EB</SolidColorBrush>
+          <SolidColorBrush x:Key="ChatCanvas">#EFEDE5</SolidColorBrush>
+          <SolidColorBrush x:Key="Wallpaper">#776F53</SolidColorBrush>
+          <SolidColorBrush x:Key="Received">#FFFFFF</SolidColorBrush>
+          <SolidColorBrush x:Key="Sent">#D5F9D0</SolidColorBrush>
+          <SolidColorBrush x:Key="Note">#FFF7D6</SolidColorBrush>
+          <SolidColorBrush x:Key="NoteInk">#675629</SolidColorBrush>
+          <SolidColorBrush x:Key="Code">#EEF2F5</SolidColorBrush>
+          <SolidColorBrush x:Key="Link">#075EAD</SolidColorBrush>
+          <SolidColorBrush x:Key="Selection">#A5DBF8</SolidColorBrush>
+          <SolidColorBrush x:Key="Star">#A36204</SolidColorBrush>
+          <SolidColorBrush x:Key="Error">#AE382D</SolidColorBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Surface">#18272E</SolidColorBrush>
+          <SolidColorBrush x:Key="Hover">#283D45</SolidColorBrush>
+          <SolidColorBrush x:Key="Soft">#22353D</SolidColorBrush>
+          <SolidColorBrush x:Key="Line">#33464D</SolidColorBrush>
+          <SolidColorBrush x:Key="Ink">#EFF6F6</SolidColorBrush>
+          <SolidColorBrush x:Key="Muted">#B1C4C9</SolidColorBrush>
+          <SolidColorBrush x:Key="AccentInk">#73E9BD</SolidColorBrush>
+          <SolidColorBrush x:Key="Tint">#134C43</SolidColorBrush>
+          <SolidColorBrush x:Key="ChatCanvas">#0E1B21</SolidColorBrush>
+          <SolidColorBrush x:Key="Wallpaper">#B3CACD</SolidColorBrush>
+          <SolidColorBrush x:Key="Received">#223640</SolidColorBrush>
+          <SolidColorBrush x:Key="Sent">#07584E</SolidColorBrush>
+          <SolidColorBrush x:Key="Note">#37362A</SolidColorBrush>
+          <SolidColorBrush x:Key="NoteInk">#E9DFA8</SolidColorBrush>
+          <SolidColorBrush x:Key="Code">#102129</SolidColorBrush>
+          <SolidColorBrush x:Key="Link">#89D5FF</SolidColorBrush>
+          <SolidColorBrush x:Key="Selection">#425781</SolidColorBrush>
+          <SolidColorBrush x:Key="Star">#FFCF74</SolidColorBrush>
+          <SolidColorBrush x:Key="Error">#FFB3A7</SolidColorBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <SolidColorBrush x:Key="Brand">#087E69</SolidColorBrush>
+      <SolidColorBrush x:Key="BrandHover">#076B5A</SolidColorBrush>
+      <SolidColorBrush x:Key="Match">#FFE37A</SolidColorBrush>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#087E69"/>
+        <ColorPaletteResources x:Key="Dark" Accent="#56D6AC"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource Surface}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="FontFamily" Value="avares://Avalonia.Fonts.Inter/Assets#Inter"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Icon" Value="/Assets/ChatAtlas.ico"/>
+    </Style>
+    <Style Selector="SelectableTextBlock">
+      <Setter Property="SelectionBrush" Value="{DynamicResource Selection}"/>
+    </Style>
+    <Style Selector="TextBlock.subtle">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LetterSpacing" Value="0.9"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.flat">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter x:Name="PART_ContentPresenter"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.flat:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Hover}"/>
+    </Style>
+    <Style Selector="Button.flat:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Tint}"/>
+    </Style>
+    <Style Selector="Button.flat:disabled">
+      <Setter Property="Opacity" Value="0.64"/>
+      <Setter Property="Cursor" Value="Arrow"/>
+    </Style>
+    <Style Selector="Button.flat:disabled /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="Button.flat.icon">
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="Padding" Value="0"/>
+    </Style>
+    <Style Selector="Button.flat.nav">
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="13,0"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="Button.flat.active">
+      <Setter Property="Background" Value="{DynamicResource Tint}"/>
+      <Setter Property="Foreground" Value="{DynamicResource AccentInk}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="Button.flat.active:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Tint}"/>
+    </Style>
+    <Style Selector="Button.flat.primary">
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Background" Value="{DynamicResource Brand}"/>
+      <Setter Property="Height" Value="42"/>
+      <Setter Property="Padding" Value="15,0"/>
+    </Style>
+    <Style Selector="Button.flat.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource BrandHover}"/>
+    </Style>
+    <Style Selector="Button.flat.detached">
+      <Setter Property="Background" Value="{DynamicResource Surface}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="MinHeight" Value="39"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="MinHeight" Value="39"/>
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="16"/>
+    </Style>
+    <Style Selector="MenuItem">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="MinHeight" Value="36"/>
+    </Style>
+  </Application.Styles>
+</Application>

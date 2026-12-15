@@ -1,0 +1,199 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:ChatAtlas.Desktop.Controls"
+        x:Class="ChatAtlas.Desktop.Views.MainWindow"
+        Title="ChatAtlas — Навигатор WhatsApp"
+        Width="1250" Height="840" MinWidth="780" MinHeight="540"
+        WindowStartupLocation="CenterScreen" DragDrop.AllowDrop="True">
+  <Window.Styles>
+    <Style Selector="ListBox#Messages ListBoxItem">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Name="MessageContent" Background="Transparent"
+                            HorizontalContentAlignment="Stretch"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TextBox#Search">
+      <Setter Property="Background" Value="{DynamicResource Soft}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="38,5,32,5"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="CornerRadius" Value="12"/>
+    </Style>
+    <Style Selector="TextBox#Search:focus /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource Brand}"/>
+    </Style>
+  </Window.Styles>
+  <Grid>
+    <Grid x:Name="Shell" ColumnDefinitions="278,*">
+      <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="76,Auto,*,Auto">
+          <StackPanel Orientation="Horizontal" Spacing="11" Margin="24,0" VerticalAlignment="Center">
+            <Image Source="/Assets/ChatAtlas.png" Width="37" Height="37"/>
+            <TextBlock Text="ChatAtlas" FontSize="23" FontWeight="Bold" LetterSpacing="-0.6" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button Grid.Row="1" x:Name="OpenButton" Classes="flat primary" Margin="17,3,17,13"
+                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Height="44"
+                  ToolTip.Tip="Открыть файл, папку или пример чата">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+              <LucideIcon Kind="FolderOpen" Size="20"/>
+              <TextBlock Grid.Column="1" Text="Открыть чат" VerticalAlignment="Center" FontWeight="SemiBold"/>
+              <LucideIcon Grid.Column="2" Kind="ChevronDown" Size="17"/>
+            </Grid>
+          </Button>
+          <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="16,0,16,10">
+              <StackPanel x:Name="MainSections" Spacing="2"/>
+              <TextBlock Text="СОДЕРЖИМОЕ" Classes="caption" Margin="13,21,0,9"/>
+              <StackPanel x:Name="MediaSections" Spacing="1"/>
+              <Border Height="1" Background="{DynamicResource Line}" Margin="9,16,9,10"/>
+              <Button Classes="flat nav" x:Name="ParticipantsButton" Height="36" ToolTip.Tip="Все участники (Ctrl+P)">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock x:Name="PeopleCount" Text="УЧАСТНИКИ" Classes="caption" VerticalAlignment="Center"/>
+                  <LucideIcon Grid.Column="1" Kind="ChevronRight" Foreground="{DynamicResource Muted}" Size="16"/>
+                </Grid>
+              </Button>
+              <StackPanel x:Name="People" Spacing="3" Margin="0,2,0,0"/>
+              <Button Classes="flat nav" x:Name="MorePeople" Foreground="{DynamicResource AccentInk}"
+                      IsVisible="False" Content="Все участники"/>
+            </StackPanel>
+          </ScrollViewer>
+          <Border Grid.Row="3" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+              <Button x:Name="SettingsButton" Classes="flat nav" ToolTip.Tip="Настройки (Ctrl+,)">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <LucideIcon Kind="Settings" Size="19" StrokeWidth="1.8" Foreground="{DynamicResource Muted}"/>
+                  <TextBlock Text="Настройки" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Grid.Column="1" x:Name="HelpButton" Classes="flat icon" ToolTip.Tip="Справка (F1)" AutomationProperties.Name="Справка">
+                <LucideIcon Kind="CircleQuestionMark" Size="19" StrokeWidth="1.8"/>
+              </Button>
+            </Grid>
+          </Border>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="76,Auto,*,Auto">
+        <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="18,0,16,0">
+          <Grid ColumnDefinitions="*,0.75*,Auto,Auto" ColumnSpacing="10">
+            <Button x:Name="HeaderButton" Classes="flat" HorizontalAlignment="Stretch" Padding="7,5"
+                    HorizontalContentAlignment="Stretch" ToolTip.Tip="Посмотреть участников">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
+                <Border x:Name="ChatAvatar" Width="45" Height="45" CornerRadius="24" ClipToBounds="True"
+                        Background="{DynamicResource Tint}">
+                  <LucideIcon Kind="UsersRound" Size="23" StrokeWidth="1.8" Foreground="{DynamicResource AccentInk}"/>
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                  <TextBlock x:Name="ChatTitle" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="ChatMeta" Classes="subtle" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </Grid>
+            </Button>
+            <Grid Grid.Column="1" VerticalAlignment="Center" MinWidth="170" MaxWidth="350">
+              <TextBox x:Name="Search" Watermark="Поиск по чату" AutomationProperties.Name="Поиск по чату" Height="40"/>
+              <LucideIcon Kind="Search" Size="18" StrokeWidth="1.8" Foreground="{DynamicResource Muted}"
+                          HorizontalAlignment="Left" Margin="13,0,0,0" IsHitTestVisible="False"/>
+              <Border x:Name="SearchHint" IsHitTestVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center"
+                      BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="5" Margin="0,0,10,0" Padding="5,2">
+                <TextBlock Classes="subtle" FontSize="11" Text="Ctrl F"/>
+              </Border>
+              <Button x:Name="ClearSearch" Classes="flat icon" Width="32" Height="32" Margin="0,0,3,0"
+                      HorizontalAlignment="Right" IsVisible="False" ToolTip.Tip="Очистить поиск" AutomationProperties.Name="Очистить поиск">
+                <LucideIcon Kind="X" Size="16"/>
+              </Button>
+            </Grid>
+            <Button Grid.Column="2" x:Name="DateButton" Classes="flat icon" ToolTip.Tip="Перейти к дате (Ctrl+G)"
+                    AutomationProperties.Name="Календарь">
+              <LucideIcon Kind="CalendarDays" Size="21" StrokeWidth="1.8"/>
+            </Button>
+            <Button Grid.Column="3" Classes="flat icon" x:Name="MenuButton" ToolTip.Tip="Сеанс и другие действия"
+                    AutomationProperties.Name="Меню чата">
+              <LucideIcon Kind="EllipsisVertical" Size="21"/>
+            </Button>
+          </Grid>
+        </Border>
+        <Border x:Name="FilterStrip" Grid.Row="1" IsVisible="False" Background="{DynamicResource Surface}"
+                Padding="22,6,16,6" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Line}">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="4">
+            <TextBlock x:Name="FilterLabel" Foreground="{DynamicResource AccentInk}" FontWeight="Medium"
+                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="ResultCount" Grid.Column="1" Classes="subtle" VerticalAlignment="Center" Margin="6,0"/>
+            <Button x:Name="Previous" Grid.Column="2" Classes="flat icon" Width="33" Height="33"
+                    ToolTip.Tip="Предыдущее (Shift+F3)" AutomationProperties.Name="Предыдущее сообщение">
+              <LucideIcon Kind="ChevronUp" Size="18"/>
+            </Button>
+            <Button x:Name="Next" Grid.Column="3" Classes="flat icon" Width="33" Height="33"
+                    ToolTip.Tip="Следующее (F3)" AutomationProperties.Name="Следующее сообщение">
+              <LucideIcon Kind="ChevronDown" Size="18"/>
+            </Button>
+            <Button x:Name="ResetFilter" Grid.Column="4" Classes="flat" Height="33" Margin="4,0,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <LucideIcon x:Name="ResetIcon" Kind="X" Size="16"/>
+                <TextBlock x:Name="ResetText" Text="Сбросить" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" Background="{DynamicResource ChatCanvas}" ClipToBounds="True">
+          <controls:Wallpaper x:Name="Pattern" Opacity="0.085" IsHitTestVisible="False"/>
+          <ListBox x:Name="Messages" Background="Transparent" BorderThickness="0" Padding="0,3,0,12"
+                   AutoScrollToSelectedItem="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Переписка"/>
+          <Border x:Name="Empty" IsVisible="False" CornerRadius="18" HorizontalAlignment="Center"
+                  VerticalAlignment="Center" Background="{DynamicResource Surface}" Padding="35,24">
+            <StackPanel Spacing="11" HorizontalAlignment="Center">
+              <LucideIcon Kind="SearchX" Size="30" Foreground="{DynamicResource Muted}"/>
+              <TextBlock x:Name="EmptyTitle" Text="Ничего не найдено" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+              <TextBlock x:Name="EmptyHint" Classes="subtle" MaxWidth="290" TextWrapping="Wrap" TextAlignment="Center"/>
+              <Button x:Name="EmptyReset" Classes="flat active" Content="Показать весь чат" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="Toast" IsVisible="False" CornerRadius="12" Background="#EB142D30" Margin="15"
+                  HorizontalAlignment="Center" VerticalAlignment="Bottom" Padding="18,11" IsHitTestVisible="False">
+            <TextBlock x:Name="ToastText" Foreground="White" TextWrapping="Wrap"/>
+          </Border>
+        </Grid>
+        <Border Grid.Row="3" Background="{DynamicResource Surface}" Padding="17,7,18,7"
+                BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="7">
+            <Button x:Name="PeriodButton" Classes="flat" Foreground="{DynamicResource Muted}" ToolTip.Tip="Выбрать день или месяц">
+              <StackPanel Orientation="Horizontal" Spacing="9">
+                <LucideIcon Kind="CalendarRange" Size="16" StrokeWidth="1.8"/>
+                <TextBlock x:Name="Period" FontSize="13" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button Grid.Column="1" x:Name="FirstMessage" Classes="flat" ToolTip.Tip="В начало (Ctrl+Home)">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <LucideIcon Kind="ArrowUpToLine" Size="16"/>
+                <TextBlock Text="В начало" FontSize="13" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button Grid.Column="2" x:Name="LastMessage" Classes="flat" ToolTip.Tip="В конец (Ctrl+End)">
+              <StackPanel Orientation="Horizontal" Spacing="7">
+                <LucideIcon Kind="ArrowDownToLine" Size="16"/>
+                <TextBlock Text="В конец" FontSize="13" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+    <Border x:Name="Loading" Background="#8F112826" IsVisible="False">
+      <Border Background="{DynamicResource Surface}" CornerRadius="16" Padding="30" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Spacing="15" MinWidth="245">
+          <TextBlock Text="Открываем переписку…" FontSize="17" FontWeight="SemiBold"/>
+          <ProgressBar Height="4" IsIndeterminate="True"/>
+          <Button x:Name="CancelLoad" Classes="flat" Content="Отменить" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+    </Border>
+  </Grid>
+</Window>

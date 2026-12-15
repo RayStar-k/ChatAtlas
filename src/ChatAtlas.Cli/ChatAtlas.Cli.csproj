@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IncludeChatSamples>true</IncludeChatSamples>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ChatAtlas.Core/ChatAtlas.Core.csproj" />
+  </ItemGroup>
+</Project>

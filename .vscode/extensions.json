@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "ms-dotnettools.csharp",
+    "avaloniateam.vscode-avalonia",
+    "ms-dotnettools.dotnet-interactive-vscode"
+  ]
+}
