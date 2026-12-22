@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
+    <RootNamespace>ChatAtlas.Mobile</RootNamespace>
+    <ApplicationId>org.study.chatatlas</ApplicationId>
+    <ApplicationTitle>ChatAtlas</ApplicationTitle>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidManifest>AndroidManifest.xml</AndroidManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ChatAtlas.Core/ChatAtlas.Core.csproj" />
+    <AndroidResource Include="../ChatAtlas.Desktop/Assets/ChatAtlas.png" Link="Resources/drawable-nodpi/chatatlas.png" />
+    <EmbeddedResource Include="../../samples/Karelia/*" LogicalName="Karelia/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../samples/Studio/*" LogicalName="Studio/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../samples/demo_chat1.txt" LogicalName="Practice/demo_chat1.txt" />
+    <EmbeddedResource Include="../../samples/CREDITS.md" LogicalName="CREDITS.md" />
+  </ItemGroup>
+</Project>
