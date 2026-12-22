@@ -26,4 +26,10 @@ fi
 cp docs/START.txt "$out/"
 mkdir -p "$out/licenses"
 cp docs/licenses/* "$out/licenses/"
-printf 'Готовая сборка в %s\n' "$out"
+cd "$out/.."
+if [[ $rid == win-x64 ]]; then
+    zip -qr -FS "ChatAtlas-$rid.zip" "ChatAtlas-$rid"
+else
+    tar -czf "ChatAtlas-$rid.tar.gz" "ChatAtlas-$rid"
+fi
+printf 'Приложения и архив собраны в %s\n' "$PWD"

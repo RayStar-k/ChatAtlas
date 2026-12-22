@@ -11,6 +11,9 @@ tmp/
 *.aab
 *.keystore
 *.jks
+*.p12
+*.pass
+*.AppImage
 local.properties
 
 .vs/
