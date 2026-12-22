@@ -8,7 +8,10 @@
       "preLaunchTask": "Собрать ChatAtlas",
       "program": "${workspaceFolder}/src/ChatAtlas.Desktop/bin/Debug/net10.0/ChatAtlas.Desktop.dll",
       "cwd": "${workspaceFolder}",
-      "args": ["--demo", "karelia"]
+      "args": [
+        "--demo",
+        "karelia"
+      ]
     },
     {
       "name": "ChatAtlas · пример из задания",
@@ -17,7 +20,9 @@
       "preLaunchTask": "Собрать ChatAtlas",
       "program": "${workspaceFolder}/src/ChatAtlas.Desktop/bin/Debug/net10.0/ChatAtlas.Desktop.dll",
       "cwd": "${workspaceFolder}",
-      "args": ["docs/first/demo_chat1.txt"]
+      "args": [
+        "docs/first/demo_chat1.txt"
+      ]
     },
     {
       "name": "ChatAtlas · сводка в консоли",
@@ -27,7 +32,11 @@
       "program": "${workspaceFolder}/src/ChatAtlas.Cli/bin/Debug/net10.0/ChatAtlas.Cli.dll",
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}",
-      "args": ["summary", "--demo", "csharp"]
+      "args": [
+        "summary",
+        "--demo",
+        "csharp"
+      ]
     }
   ]
 }
