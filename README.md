@@ -29,7 +29,7 @@ chmod +x ChatAtlas-x86_64.AppImage
 dotnet run --project src/ChatAtlas.Desktop
 ```
 
-Для того же запуска можно использовать `./run.sh` в Linux или `run.cmd` в Windows. В Visual Studio Code откройте корень репозитория, выберите профиль **ChatAtlas** и нажмите F5. Для отладки нужен модуль C#. В Visual Studio 2026 откройте `ChatAtlas.slnx` и выберите запускаемым проектом `ChatAtlas.Desktop`.
+Для того же запуска можно использовать `./run.sh` в Linux или `run.cmd` в Windows. В Visual Studio 2026 откройте `ChatAtlas.slnx` и выберите запускаемым проектом `ChatAtlas.Desktop`.
 
 Без параметров приложение ждёт выбора чата. Через **Ctrl+O** откройте файл из [папки с чатами](samples) или через **Ctrl+Shift+O** выберите папку Karelia или Studio. Учебные переписки хранятся отдельно от приложения. Чтобы сразу открыть пример с перепиской о C#, выполните
 

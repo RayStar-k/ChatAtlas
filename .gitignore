@@ -17,12 +17,21 @@ tmp/
 local.properties
 
 .vs/
+.vscode/
+*.code-workspace
 .idea/
 .ipynb_checkpoints/
 *.user
 *.suo
+*.userprefs
+*.sln.docstates
+*.swp
+*.swo
+*~
+*.tmp
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 **/docs/assignment/
 *.chatatlas.json
