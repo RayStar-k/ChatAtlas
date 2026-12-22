@@ -26,9 +26,9 @@ if (args.Length == 0 || args.Any(a => a is "--help" or "-h"))
     Console.WriteLine(LaunchArguments.Help);
     Console.WriteLine("""
 
-        ChatAtlas.Cli summary --demo csharp
-        ChatAtlas.Cli messages --demo csharp --query await --date 2026-03-03
-        ChatAtlas.Cli attachments --demo karelia --type photos --json
+        ChatAtlas.Cli summary _chat.txt
+        ChatAtlas.Cli messages chat.zip --query встреча --date 2026-03-03
+        ChatAtlas.Cli attachments Export --type photos --json
         """);
     return 0;
 }
@@ -81,7 +81,6 @@ internal sealed record ConsoleOptions(string Command, bool Json, int Limit, stri
                 default: shared.Add(args[i]); break;
             }
         }
-        if (shared.Count == 0) throw new ArgumentException("Укажите чат или --demo. Справка открывается с --help.");
         return new(command, json, limit, savePath, shared);
     }
 }

@@ -7,6 +7,7 @@ namespace ChatAtlas.Tests;
 
 public sealed class NavigationTests : IDisposable
 {
+    private static string ChatPath => Path.Combine(AppContext.BaseDirectory, "samples", "Karelia");
     private readonly DirectoryInfo _temp = Directory.CreateTempSubdirectory("ChatAtlasNav-");
 
     [Fact]
@@ -62,7 +63,7 @@ public sealed class NavigationTests : IDisposable
     public void StateCanBeReloadedFromDifferentDirectoryAndRestoresSelectionAndSettings()
     {
         var statePath = Path.Combine(_temp.FullName, "вложенная папка", "сеанс.json");
-        var state = LaunchArguments.Parse(["--month", "2025-08", "--demo", "karelia", "--type", "photos", "--go", "21"]);
+        var state = LaunchArguments.Parse(["--month", "2025-08", ChatPath, "--type", "photos", "--go", "21"]);
         using var session = ChatSession.Open(state);
         session.Navigator.ToggleStar(21);
         session.Self = "Лиза Ким";
@@ -87,7 +88,7 @@ public sealed class NavigationTests : IDisposable
     [Fact]
     public void SearchIncludesAttachmentNamesAndWorksWithAnotherMonth()
     {
-        using var session = ChatSession.Open(LaunchArguments.Parse(["--demo", "karelia", "--query", "PHOTO-2025"]));
+        using var session = ChatSession.Open(LaunchArguments.Parse([ChatPath, "--query", "PHOTO-2025"]));
         Assert.Equal(2, session.Navigator.Results.Count);
         session.Navigator.Apply(ChatFilter.Empty.Month(new(2025, 9, 21)));
         Assert.Equal(4, session.Navigator.Results.Count);
@@ -109,13 +110,14 @@ public sealed class NavigationTests : IDisposable
     }
 
     [Theory]
-    [InlineData("--from 2025-11-02 --to 2025-10-25")]
-    [InlineData("--month 2025-02 --date 2025-02-02")]
-    [InlineData("--date 2025-02-29")]
+    [InlineData("chat.txt --from 2025-11-02 --to 2025-10-25")]
+    [InlineData("chat.txt --month 2025-02 --date 2025-02-02")]
+    [InlineData("chat.txt --date 2025-02-29")]
     [InlineData("--query")]
-    [InlineData("--demo unknown")]
-    [InlineData("--go -1")]
-    [InlineData("--type games")]
+    [InlineData("--query текст")]
+    [InlineData("--demo karelia")]
+    [InlineData("chat.txt --go -1")]
+    [InlineData("chat.txt --type games")]
     [InlineData("a.txt b.txt")]
     public void RejectsBadCommandLine(string input) =>
         Assert.Throws<ArgumentException>(() => LaunchArguments.Parse(input.Split(' ')));

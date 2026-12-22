@@ -25,15 +25,58 @@ public static class TestApp
 
 public class WindowTests
 {
+    private static string Sample(string name) => Path.Combine(AppContext.BaseDirectory, "samples", name);
+
+    [AvaloniaFact]
+    public async Task StartsWithoutAChatAndOffersOnlyManualOpenActions()
+    {
+        var window = new MainWindow();
+        try
+        {
+            window.Show();
+            await WaitFor(() => !window.FindControl<Border>("Loading")!.IsVisible);
+            Assert.Empty(window.OwnedWindows);
+            Assert.Equal(0, window.FindControl<ListBox>("Messages")!.ItemCount);
+            Assert.True(window.FindControl<StackPanel>("Welcome")!.IsVisible);
+            Assert.False(window.FindControl<Border>("ChatHeader")!.IsVisible);
+            var menu = Assert.IsType<MenuFlyout>(window.FindControl<Button>("OpenButton")!.Flyout);
+            Assert.Equal(["Файл TXT или ZIP…", "Папка экспорта…", "Загрузить сеанс…"],
+                menu.Items.OfType<MenuItem>().Select(item => item.Header as string));
+            Key(window, PhysicalKey.F1);
+            await WaitFor(() => window.OwnedWindows.Count == 1);
+            Key(Assert.Single(window.OwnedWindows), PhysicalKey.Escape);
+            await WaitFor(() => window.OwnedWindows.Count == 0);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
+    public async Task InvalidStartupPathLeavesTheViewerEmpty()
+    {
+        var window = new MainWindow([Sample("missing.txt")]);
+        try
+        {
+            window.Show();
+            await WaitFor(() => window.OwnedWindows.Count == 1);
+            Key(Assert.Single(window.OwnedWindows), PhysicalKey.Escape);
+            await WaitFor(() => !window.FindControl<Border>("Loading")!.IsVisible);
+            Assert.True(window.FindControl<StackPanel>("Welcome")!.IsVisible);
+            Assert.Equal(0, window.FindControl<ListBox>("Messages")!.ItemCount);
+        }
+        finally { window.Close(); }
+    }
+
     [AvaloniaFact]
     public async Task SwitchesCategoriesAndRestoresFullConversationWithoutRecyclingErrors()
     {
-        var window = new MainWindow(["--demo", "karelia"]);
+        var window = new MainWindow([Sample("Karelia")]);
         try
         {
             window.Show();
             var messages = window.FindControl<ListBox>("Messages")!;
             await WaitFor(() => messages.ItemCount == 28);
+            Assert.False(window.FindControl<StackPanel>("Welcome")!.IsVisible);
+            Assert.True(window.FindControl<Border>("ChatHeader")!.IsVisible);
             var menu = window.FindControl<StackPanel>("MediaSections")!;
             var sections = menu.Children.OfType<Button>().ToArray();
             Assert.Equal(6, sections.Length);
@@ -55,7 +98,7 @@ public class WindowTests
     [AvaloniaFact]
     public async Task KeyboardSearchNextAndBookmarkWorkOnOriginalSample()
     {
-        var window = new MainWindow(["--demo", "csharp"]);
+        var window = new MainWindow([Sample("demo_chat1.txt")]);
         try
         {
             window.Show();
@@ -84,7 +127,7 @@ public class WindowTests
     {
         var folder = Directory.CreateTempSubdirectory("ChatAtlasWindow-");
         var path = Path.Combine(folder.FullName, "session.json");
-        using var session = ChatSession.Open(LaunchArguments.Parse(["--demo", "karelia"]));
+        using var session = ChatSession.Open(LaunchArguments.Parse([Sample("Karelia")]));
         session.Navigator.Select(4);
         session.Navigator.ToggleStar(4);
         SessionStore.Save(path, session.Snapshot(4, -68));
@@ -109,7 +152,7 @@ public class WindowTests
     [AvaloniaFact]
     public async Task LinkOpensOnClickButNotOnSelectionOrClickOnOtherText()
     {
-        using var session = ChatSession.Open(LaunchArguments.Parse(["--demo", "karelia", "--type", "links"]));
+        using var session = ChatSession.Open(LaunchArguments.Parse([Sample("Karelia"), "--type", "links"]));
         var message = session.Navigator.Current!;
         List<string> opened = [];
         var context = new MessageContext(session, _ => 0, _ => { }, _ => { }, _ => { }, opened.Add, _ => { });
@@ -139,7 +182,7 @@ public class WindowTests
     [AvaloniaFact]
     public async Task PhotoPreviewHasAnImageAndEscapeClosesItWithoutAnotherClick()
     {
-        var window = new MainWindow(["--demo", "karelia", "--type", "photos"]);
+        var window = new MainWindow([Sample("Karelia"), "--type", "photos"]);
         try
         {
             window.Show();
@@ -162,7 +205,7 @@ public class WindowTests
     [AvaloniaFact]
     public async Task ClickSelectsTextMessageForShortcutAndCanReturnFromItsContext()
     {
-        var window = new MainWindow(["--demo", "karelia", "--date", "2025-08-02"]);
+        var window = new MainWindow([Sample("Karelia"), "--date", "2025-08-02"]);
         try
         {
             window.Show();
@@ -188,7 +231,7 @@ public class WindowTests
     [AvaloniaFact]
     public async Task CalendarSelectsSingleDayThenWholeMonth()
     {
-        var window = new MainWindow(["--demo", "karelia"]);
+        var window = new MainWindow([Sample("Karelia")]);
         try
         {
             window.Show();
@@ -216,7 +259,7 @@ public class WindowTests
     [AvaloniaFact]
     public async Task F1OpensKeyboardAndCommandLineHelp()
     {
-        var window = new MainWindow(["--demo", "studio"]);
+        var window = new MainWindow([Sample("Studio")]);
         try
         {
             window.Show();

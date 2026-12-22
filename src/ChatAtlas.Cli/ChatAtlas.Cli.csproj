@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <IncludeChatSamples>true</IncludeChatSamples>
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>

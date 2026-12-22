@@ -80,6 +80,9 @@ public partial class MainWindow : Window
     private void ConfigureActions()
     {
         ConfigureMenus();
+        ChooseFile.Click += async (_, _) => await OpenFileAsync();
+        ChooseFolder.Click += async (_, _) => await OpenFolderAsync();
+        RestoreSession.Click += async (_, _) => await OpenFileAsync(true);
         AddHandler(KeyDownEvent, HandleShortcuts, RoutingStrategies.Tunnel);
         AddHandler(DragDrop.DragOverEvent, OnDragOver);
         AddHandler(DragDrop.DropEvent, OnDrop);
@@ -131,11 +134,13 @@ public partial class MainWindow : Window
         SetTheme(_preferences);
         bool showHelp = args.Any(a => a is "--help" or "-h");
         if (showHelp) args = args.Where(a => a is not "--help" and not "-h").ToArray();
-        SessionState? requested = null;
-        await LoadAsync(() => requested = LaunchArguments.Parse(args, _preferences));
-        if (_session != null && args.Contains("--go") && requested?.CurrentId != Nav.Current?.Id)
-            ToastMessage($"Сообщения № {requested?.CurrentId} нет среди результатов.");
-        if (!_closed && _session is null && args.Length > 0) await LoadAsync(() => LaunchArguments.Parse([], _preferences));
+        if (args.Length > 0)
+        {
+            SessionState? requested = null;
+            await LoadAsync(() => requested = LaunchArguments.Parse(args, _preferences));
+            if (_session != null && args.Contains("--go") && requested?.CurrentId != Nav.Current?.Id)
+                ToastMessage($"Сообщения № {requested?.CurrentId} нет среди результатов.");
+        }
         if (!_closed && showHelp) await ShowHelpAsync();
     }
 
@@ -176,6 +181,8 @@ public partial class MainWindow : Window
             _preferences = loaded.Preferences;
             SetTheme(_preferences);
             Nav.Changed += OnNavigationChanged;
+            Welcome.IsVisible = RestoreSession.IsVisible = false;
+            ChatNavigation.IsVisible = ChatHeader.IsVisible = ChatFooter.IsVisible = Messages.IsVisible = true;
             BuildSidebar();
             UpdateResults((loaded.FirstVisibleId, loaded.FirstVisibleTop));
             _updating = false;

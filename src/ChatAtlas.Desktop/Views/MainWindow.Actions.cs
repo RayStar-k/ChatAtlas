@@ -25,12 +25,7 @@ public partial class MainWindow
             {
                 Ui.Item("Файл TXT или ZIP…", Glyph.FileText, async () => await OpenFileAsync(), "Ctrl+O"),
                 Ui.Item("Папка экспорта…", Glyph.FolderOpen, async () => await OpenFolderAsync(), "Ctrl+Shift+O"),
-                Ui.Item("Загрузить сеанс…", Glyph.FolderClock, async () => await OpenFileAsync(true), "Ctrl+L"),
-                new Separator(),
-                new MenuItem { Header = "Демонстрационные чаты", IsEnabled = false },
-                Ui.Item("Выходные в Карелии", Glyph.Trees, async () => await OpenDemoAsync("karelia")),
-                Ui.Item("C# — студенческая практика", Glyph.Code, async () => await OpenDemoAsync("csharp")),
-                Ui.Item("Студия Маяк", Glyph.Palette, async () => await OpenDemoAsync("studio"))
+                Ui.Item("Загрузить сеанс…", Glyph.FolderClock, async () => await OpenFileAsync(true), "Ctrl+L")
             }
         };
         MenuButton.Flyout = new MenuFlyout
@@ -69,7 +64,7 @@ public partial class MainWindow
             case Key.O when ctrl: await OpenFileAsync(); break;
             case Key.S when ctrl: await SaveAsync(); break;
             case Key.L when ctrl: await OpenFileAsync(true); break;
-            case Key.F when ctrl: Search.Focus(); Search.SelectAll(); break;
+            case Key.F when ctrl && _session != null: Search.Focus(); Search.SelectAll(); break;
             case Key.G when ctrl: await ShowDateAsync(); break;
             case Key.P when ctrl: await ShowParticipantsAsync(); break;
             case Key.OemComma when ctrl: await ShowSettingsAsync(); break;
@@ -147,7 +142,6 @@ public partial class MainWindow
     }
 
     private Task OpenPathAsync(string path) => LoadAsync(() => LaunchArguments.Parse([path], _preferences));
-    private Task OpenDemoAsync(string name) => OpenPathAsync(LaunchArguments.Sample(name));
 
     private static void OnDragOver(object? sender, DragEventArgs e)
     {

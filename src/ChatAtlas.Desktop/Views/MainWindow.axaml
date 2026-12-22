@@ -41,14 +41,21 @@
           </StackPanel>
           <Button Grid.Row="1" x:Name="OpenButton" Classes="flat primary" Margin="17,3,17,13"
                   HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Height="44"
-                  ToolTip.Tip="Открыть файл, папку или пример чата">
+                  ToolTip.Tip="Открыть файл, папку или сохранённый сеанс">
             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
               <LucideIcon Kind="FolderOpen" Size="20"/>
               <TextBlock Grid.Column="1" Text="Открыть чат" VerticalAlignment="Center" FontWeight="SemiBold"/>
               <LucideIcon Grid.Column="2" Kind="ChevronDown" Size="17"/>
             </Grid>
           </Button>
-          <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+          <Button Grid.Row="2" x:Name="RestoreSession" Classes="flat nav" Margin="16,0"
+                  VerticalAlignment="Top" ToolTip.Tip="Загрузить сеанс (Ctrl+L)">
+            <StackPanel Orientation="Horizontal" Spacing="11">
+              <LucideIcon Kind="FolderClock" Size="19"/>
+              <TextBlock Text="Загрузить сеанс" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          <ScrollViewer Grid.Row="2" x:Name="ChatNavigation" IsVisible="False" HorizontalScrollBarVisibility="Disabled">
             <StackPanel Margin="16,0,16,10">
               <StackPanel x:Name="MainSections" Spacing="2"/>
               <TextBlock Text="СОДЕРЖИМОЕ" Classes="caption" Margin="13,21,0,9"/>
@@ -81,8 +88,8 @@
         </Grid>
       </Border>
 
-      <Grid Grid.Column="1" RowDefinitions="76,Auto,*,Auto">
-        <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="18,0,16,0">
+      <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto">
+        <Border x:Name="ChatHeader" IsVisible="False" Height="76" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="18,0,16,0">
           <Grid ColumnDefinitions="*,0.75*,Auto,Auto" ColumnSpacing="10">
             <Button x:Name="HeaderButton" Classes="flat" HorizontalAlignment="Stretch" Padding="7,5"
                     HorizontalContentAlignment="Stretch" ToolTip.Tip="Посмотреть участников">
@@ -144,7 +151,21 @@
         </Border>
         <Grid Grid.Row="2" Background="{DynamicResource ChatCanvas}" ClipToBounds="True">
           <controls:Wallpaper x:Name="Pattern" Opacity="0.085" IsHitTestVisible="False"/>
-          <ListBox x:Name="Messages" Background="Transparent" BorderThickness="0" Padding="0,3,0,12"
+          <StackPanel x:Name="Welcome" Spacing="14" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border Width="76" Height="76" CornerRadius="38" Background="{DynamicResource Surface}"
+                    HorizontalAlignment="Center" Margin="0,0,0,6">
+              <LucideIcon Kind="MessagesSquare" Size="34" Foreground="{DynamicResource AccentInk}"/>
+            </Border>
+            <TextBlock Text="Откройте чат WhatsApp" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+            <TextBlock Text="Перетащите сюда TXT, ZIP или папку с перепиской" Classes="subtle"
+                       HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="390"/>
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,10,0,0">
+              <Button x:Name="ChooseFile" Classes="flat primary" Content="Выбрать файл" ToolTip.Tip="Открыть TXT или ZIP (Ctrl+O)"/>
+              <Button x:Name="ChooseFolder" Classes="flat detached" Content="Выбрать папку" Height="42" Padding="15,0"
+                      ToolTip.Tip="Открыть папку экспорта (Ctrl+Shift+O)"/>
+            </StackPanel>
+          </StackPanel>
+          <ListBox x:Name="Messages" IsVisible="False" Background="Transparent" BorderThickness="0" Padding="0,3,0,12"
                    AutoScrollToSelectedItem="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                    ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Переписка"/>
           <Border x:Name="Empty" IsVisible="False" CornerRadius="18" HorizontalAlignment="Center"
@@ -161,7 +182,7 @@
             <TextBlock x:Name="ToastText" Foreground="White" TextWrapping="Wrap"/>
           </Border>
         </Grid>
-        <Border Grid.Row="3" Background="{DynamicResource Surface}" Padding="17,7,18,7"
+        <Border Grid.Row="3" x:Name="ChatFooter" IsVisible="False" Background="{DynamicResource Surface}" Padding="17,7,18,7"
                 BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}">
           <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="7">
             <Button x:Name="PeriodButton" Classes="flat" Foreground="{DynamicResource Muted}" ToolTip.Tip="Выбрать день или месяц">

@@ -2,27 +2,13 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "ChatAtlas · Выходные в Карелии",
+      "name": "ChatAtlas",
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "Собрать ChatAtlas",
       "program": "${workspaceFolder}/src/ChatAtlas.Desktop/bin/Debug/net10.0/ChatAtlas.Desktop.dll",
       "cwd": "${workspaceFolder}",
-      "args": [
-        "--demo",
-        "karelia"
-      ]
-    },
-    {
-      "name": "ChatAtlas · пример из задания",
-      "type": "coreclr",
-      "request": "launch",
-      "preLaunchTask": "Собрать ChatAtlas",
-      "program": "${workspaceFolder}/src/ChatAtlas.Desktop/bin/Debug/net10.0/ChatAtlas.Desktop.dll",
-      "cwd": "${workspaceFolder}",
-      "args": [
-        "docs/first/demo_chat1.txt"
-      ]
+      "args": []
     },
     {
       "name": "ChatAtlas · сводка в консоли",
@@ -34,9 +20,15 @@
       "cwd": "${workspaceFolder}",
       "args": [
         "summary",
-        "--demo",
-        "csharp"
+        "${input:chatPath}"
       ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "chatPath",
+      "type": "promptString",
+      "description": "Путь к TXT, ZIP, папке экспорта или сохранённому сеансу"
     }
   ]
 }

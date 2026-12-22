@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <IncludeChatSamples>true</IncludeChatSamples>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>

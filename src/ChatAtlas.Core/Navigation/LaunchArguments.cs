@@ -10,7 +10,6 @@ public static class LaunchArguments
 {
     public const string Help = """
         <путь>              TXT, папка экспорта, ZIP или состояние JSON
-        --demo <пример>     karelia, csharp или studio
         --state <JSON>      Восстановить сеанс из файла
         --query <текст>     Искать в переписке, именах и вложениях
         --author <имя>      Оставить сообщения одного автора
@@ -24,21 +23,13 @@ public static class LaunchArguments
         --order dmy|mdy     Порядок дня и месяца (обычно автоматически)
         """;
 
-    public static string Sample(string name) => Path.Combine(AppContext.BaseDirectory, "samples", name switch
-    {
-        "karelia" => Path.Combine("Karelia", "_chat.txt"),
-        "csharp" => "demo_chat1.txt",
-        "studio" => Path.Combine("Studio", "Студия Маяк.txt"),
-        _ => throw new ArgumentException("Доступные примеры — karelia, csharp и studio.")
-    });
-
     public static SessionState Parse(IReadOnlyList<string> args, Preferences? preferences = null)
     {
         string? source = null;
         var options = new Dictionary<string, string>(StringComparer.Ordinal);
         void SetSource(string value)
         {
-            if (source is not null) throw new ArgumentException("Укажите один файл, папку или пример чата.");
+            if (source is not null) throw new ArgumentException("Укажите один файл или одну папку экспорта.");
             source = value;
         }
 
@@ -46,14 +37,13 @@ public static class LaunchArguments
         {
             string key = args[i];
             if (!key.StartsWith('-')) { SetSource(key); continue; }
-            if (key is not ("--demo" or "--state" or "--query" or "--author" or "--type" or "--month"
+            if (key is not ("--state" or "--query" or "--author" or "--type" or "--month"
                 or "--date" or "--from" or "--to" or "--go" or "--self" or "--order"))
                 throw new ArgumentException($"Неизвестный параметр {key}.");
             if (++i == args.Count || args[i].StartsWith("--", StringComparison.Ordinal))
                 throw new ArgumentException($"После {key} укажите значение.");
             var value = args[i];
-            if (key == "--demo") SetSource(Sample(value));
-            else if (key == "--state")
+            if (key == "--state")
             {
                 if (!value.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
                     throw new ArgumentException("Для --state требуется файл JSON.");
@@ -63,7 +53,8 @@ public static class LaunchArguments
                 throw new ArgumentException($"Параметр {key} указан дважды.");
         }
 
-        source ??= Sample("karelia");
+        if (string.IsNullOrWhiteSpace(source))
+            throw new ArgumentException("Укажите путь к экспорту или сохранённому сеансу.");
         var state = source.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
             ? SessionStore.Load(source)
             : new SessionState { Source = source, Preferences = preferences ?? new() };

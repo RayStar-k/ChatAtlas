@@ -194,7 +194,7 @@ public partial class MainWindow
         var instructions = new SelectableTextBlock
         {
             Text = """
-                Перетащите в окно TXT, папку экспорта, ZIP или сохранённый сеанс. В меню «Открыть чат» доступны три примера.
+                Перетащите в окно TXT, папку экспорта, ZIP или сохранённый сеанс. Их также можно выбрать через меню «Открыть чат».
 
                 Выберите раздел слева и при необходимости добавьте имя, дату или строку поиска. Нажмите значок сообщения у результата, чтобы увидеть его в контексте. В меню сообщения доступны закладки и копирование.
 
@@ -210,7 +210,7 @@ public partial class MainWindow
         {
             Text = "ChatAtlas.Desktop [путь] [параметры]\nChatAtlas.Cli [summary|messages|participants|attachments] [путь]\n\n"
                 + LaunchArguments.Help + "\n\nВ консоли также доступны --json, --limit N и --save-state файл.json.\n\n"
-                + "ChatAtlas.Desktop --demo karelia --type photos\nChatAtlas.Cli messages --demo csharp --query await",
+                + "ChatAtlas.Desktop chat.zip --type photos\nChatAtlas.Cli messages _chat.txt --query встреча",
             FontSize = 13,
             FontFamily = MessageText.Mono,
             TextWrapping = TextWrapping.Wrap,

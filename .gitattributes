@@ -11,4 +11,4 @@
 *.pdf binary
 samples/**/*.txt text eol=lf
 samples/**/*.csv text eol=lf
-docs/first/demo_chat1.txt -text whitespace=cr-at-eol
+samples/demo_chat1.txt -text whitespace=cr-at-eol

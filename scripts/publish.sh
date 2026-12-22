@@ -23,8 +23,6 @@ if [[ "$rid" == win-x64 ]]; then
     test -f "$out/libvlc/win-x64/libvlc.dll"
     test -d "$out/libvlc/win-x64/plugins"
 fi
-test -f "$out/samples/demo_chat1.txt"
-test -f "$out/samples/Karelia/00000025-PHOTO-2025-08-02-22-34-58.jpg"
 cp docs/START.txt "$out/"
 mkdir -p "$out/licenses"
 cp docs/licenses/* "$out/licenses/"

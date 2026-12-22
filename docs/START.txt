@@ -6,25 +6,21 @@ ChatAtlas  ·  Навигатор по чату WhatsApp
 с приложением. В Linux запустите ./ChatAtlas.Desktop из терминала
 в графическом сеансе. Для аудио и видео в Linux используется VLC 3.
 
-1. В примере «Выходные в Карелии» нажмите на снимок, чтобы увеличить его.
-2. Откройте «Фотографии», «Аудио», «Видео», «Файлы» или «Опросы».
+1. Перетащите экспорт в окно или нажмите Ctrl+O для открытия TXT или ZIP.
+   Через Ctrl+Shift+O можно выбрать папку с перепиской и вложениями.
+2. Выберите раздел слева или нажмите Ctrl+F для поиска по чату.
 3. Нажмите Ctrl+G, выберите месяц и день. Esc сбрасывает фильтры.
-4. В меню «Открыть чат» выберите «C# — студенческая практика».
-   Это исходный пример из задания. Ctrl+F и запрос Where дают 4 результата.
-   Два раза нажмите F3, затем Ctrl+D для закладки.
-5. Сохраните сеанс по Ctrl+S. Откройте другой чат и нажмите Ctrl+L.
-   Для восстановления нужен исходный экспорт по сохранённому пути.
+4. Нажмите Ctrl+D для закладки. Сохраните сеанс по Ctrl+S.
+   Чтобы восстановить его, нажмите Ctrl+L. Потребуется исходный экспорт.
 
-Свой чат можно перетащить в окно или выбрать по Ctrl+O (TXT, ZIP)
-и Ctrl+Shift+O (папка). F1 открывает справку. Все примеры лежат в samples.
-Авторы демоматериалов указаны в samples/CREDITS.md.
+F1 открывает справку. В командах ниже укажите путь к своему файлу или папке.
 
 Командная строка Windows (PowerShell)
-  .\ChatAtlas.Cli.exe summary --demo csharp
-  .\ChatAtlas.Cli.exe attachments --demo karelia --type photos
-  .\ChatAtlas.Desktop.exe --demo csharp --query Where --go 8
+  .\ChatAtlas.Cli.exe summary _chat.txt
+  .\ChatAtlas.Cli.exe attachments chat.zip --type photos
+  .\ChatAtlas.Desktop.exe chat.zip --query встреча
 
 Командная строка Linux
-  ./ChatAtlas.Cli summary --demo csharp
-  ./ChatAtlas.Cli attachments --demo karelia --type photos
-  ./ChatAtlas.Desktop --demo csharp --query Where --go 8
+  ./ChatAtlas.Cli summary _chat.txt
+  ./ChatAtlas.Cli attachments chat.zip --type photos
+  ./ChatAtlas.Desktop chat.zip --query встреча

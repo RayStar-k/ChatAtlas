@@ -1,25 +1,27 @@
 # ChatAtlas
 
-Навигатор по экспортированному чату WhatsApp. [Проект № 21](docs/first/theme.md) на C# 14 и .NET 10. Приложение читает локальный экспорт без входа в WhatsApp. Есть графический интерфейс на Avalonia и консольный клиент на общей библиотеке.
+ChatAtlas открывает локальный экспорт WhatsApp из TXT, папки или ZIP. Можно искать сообщения по дате и автору, просматривать вложения и возвращаться к найденным местам по закладкам. Вход в WhatsApp не нужен.
+
+[Примеры чатов](samples/) · [Поиск и навигация](docs/DEMO.md) · [Примеры на C#](docs/DEMO.ipynb)
 
 ![Окно ChatAtlas с фотографией из переписки «Выходные в Карелии»](docs/screenshots/chat.png)
 
 ## Быстрый запуск
 
-**Готовая сборка.** Распакуйте архив целиком. В Windows x64 запустите `ChatAtlas.Desktop.exe`, в Linux x64 — `./ChatAtlas.Desktop`. Среда .NET входит в сборку. Сохраните рядом папку `samples` и, для Windows, `libvlc`. В Linux для встроенного плеера нужны VLC 3, библиотека `libvlc.so.5` и соответствующие плагины. Без плеера доступны просмотр текста и фотографий, поиск, сохранение копий и открытие медиа во внешнем приложении.
+**Готовая сборка.** Распакуйте архив целиком. В Windows x64 запустите `ChatAtlas.Desktop.exe`, в Linux x64 — `./ChatAtlas.Desktop`. Среда .NET входит в сборку. В Windows сохраните рядом папку `libvlc`. В Linux для встроенного плеера нужны VLC 3, библиотека `libvlc.so.5` и соответствующие плагины. Без плеера доступны просмотр текста и фотографий, поиск, сохранение копий и открытие медиа во внешнем приложении.
 
-**Из исходников.** Установите .NET 10 SDK. При первой сборке нужен доступ к NuGet. Выполните в корневой папке репозитория
+**Из исходников.** Установите .NET 10 SDK. При первой сборке нужен доступ к NuGet. В папке `ChatAtlas` выполните
 
 ```sh
 dotnet run --project src/ChatAtlas.Desktop
 ```
 
-Для того же запуска можно использовать `./run.sh` в Linux или `run.cmd` в Windows. В Visual Studio Code откройте корневую папку и нажмите F5. Для отладки нужен модуль C#. В Visual Studio 2026 откройте `ChatAtlas.slnx` и выберите запускаемым проектом `ChatAtlas.Desktop`.
+Для того же запуска можно использовать `./run.sh` в Linux или `run.cmd` в Windows. В Visual Studio Code откройте корень репозитория, выберите профиль **ChatAtlas** и нажмите F5. Для отладки нужен модуль C#. В Visual Studio 2026 откройте `ChatAtlas.slnx` и выберите запускаемым проектом `ChatAtlas.Desktop`.
 
-Без параметров открывается «Выходные в Карелии». Для исходного примера из задания выберите **Открыть чат → C# — студенческая практика** или выполните
+Без параметров приложение ждёт выбора чата. Через **Ctrl+O** откройте файл из [папки с чатами](samples) или через **Ctrl+Shift+O** выберите папку Karelia или Studio. Учебные переписки хранятся отдельно от приложения. Чтобы сразу открыть пример с перепиской о C#, выполните
 
 ```sh
-dotnet run --project src/ChatAtlas.Desktop -- docs/first/demo_chat1.txt
+dotnet run --project src/ChatAtlas.Desktop -- samples/demo_chat1.txt
 ```
 
 ## Работа с чатом
@@ -62,27 +64,27 @@ dotnet run --project src/ChatAtlas.Desktop -- docs/first/demo_chat1.txt
 
 ## Командная строка
 
-Команды выполняются из корня репозитория. В готовой сборке замените `dotnet run --project src/ChatAtlas.Cli --` на `./ChatAtlas.Cli` или `.\ChatAtlas.Cli.exe` и используйте встроенные примеры через `--demo`.
+Команды выполняются из папки `ChatAtlas`. В готовой сборке замените `dotnet run --project src/ChatAtlas.Cli --` на `./ChatAtlas.Cli` или `.\ChatAtlas.Cli.exe` и укажите путь к своему экспорту.
 
 ```sh
-dotnet run --project src/ChatAtlas.Cli -- summary --demo csharp
-dotnet run --project src/ChatAtlas.Cli -- messages --demo csharp --author "Мира Листова" --date 2026-03-03 --query await
-dotnet run --project src/ChatAtlas.Cli -- participants --demo studio --month 2025-11
+dotnet run --project src/ChatAtlas.Cli -- summary samples/demo_chat1.txt
+dotnet run --project src/ChatAtlas.Cli -- messages samples/demo_chat1.txt --author "Мира Листова" --date 2026-03-03 --query await
+dotnet run --project src/ChatAtlas.Cli -- participants samples/Studio --month 2025-11
 dotnet run --project src/ChatAtlas.Cli -- attachments samples/Karelia --type photos --json
-dotnet run --project src/ChatAtlas.Cli -- messages --demo karelia --type polls --limit 1
+dotnet run --project src/ChatAtlas.Cli -- messages samples/Karelia --type polls --limit 1
 dotnet run --project src/ChatAtlas.Cli -- --help
 ```
 
 Пример передачи сеанса между клиентами
 
 ```sh
-dotnet run --project src/ChatAtlas.Cli -- summary --demo karelia --type photos --go 21 --save-state trip.chatatlas.json
+dotnet run --project src/ChatAtlas.Cli -- summary samples/Karelia --type photos --go 21 --save-state trip.chatatlas.json
 dotnet run --project src/ChatAtlas.Desktop -- --state trip.chatatlas.json
 ```
 
 | Общий параметр | Значение |
 | --- | --- |
-| Путь, `--demo` или `--state` | Файл, папка, ZIP, встроенный пример (`karelia`, `csharp`, `studio`) или сеанс JSON |
+| Путь или `--state` | Файл TXT, папка экспорта, архив ZIP или сеанс JSON |
 | `--query`, `--author` | Подстрока без учёта регистра, полное имя автора |
 | `--type` | `all`, `photos`, `videos`, `audio`, `files`, `links`, `polls`, `events`, `deleted`, `starred` |
 | `--date`, `--month` | День `ГГГГ-ММ-ДД` или месяц `ГГГГ-ММ` |
@@ -109,7 +111,6 @@ dotnet run --project src/ChatAtlas.Desktop -- --state trip.chatatlas.json
 | [ChatAtlas.Desktop](src/ChatAtlas.Desktop) | Avalonia, виртуализированный список, диалоги, клавиатура и просмотр медиа |
 | [ChatAtlas.Cli](src/ChatAtlas.Cli) | Команды, текстовый вывод и JSON |
 | [tests](tests) | Тесты библиотеки и сценарии интерфейса Avalonia Headless на xUnit |
-| [docs/first](docs/first) | Тема и исходный пример из задания |
 | [samples](samples) | Дополнительные примеры с вложениями и [авторы фотографий](samples/CREDITS.md) |
 
 ```sh
@@ -118,5 +119,3 @@ dotnet test ChatAtlas.slnx -c Release --no-build
 ```
 
 Тестам не нужен графический сеанс. Для сборки переносимых приложений в Bash запустите `./scripts/publish.sh win-x64` или `./scripts/publish.sh linux-x64`. Результат появится в папке `artifacts`.
-
-Для защиты подготовлены [сценарий показа и контрольные значения](docs/DEMO.md) и [выполненный Jupyter Notebook на C#](docs/DEMO.ipynb).
