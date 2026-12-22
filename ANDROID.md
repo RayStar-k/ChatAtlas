@@ -6,7 +6,7 @@
 
 **ChatAtlas** открывает пример «Выходные в Карелии». Нажмите **Открыть** и выберите экспорт WhatsApp в TXT или ZIP. Для просмотра вложений возьмите ZIP, содержащий переписку и файлы. Нажмите на имя автора для фильтрации, на сообщение для закладки, на фотографию для просмотра. При смене чата закладки сбрасываются.
 
-<img src="docs/screenshots/android.png" alt="ChatAtlas на Android 15" width="320">
+<img src="https://raw.githubusercontent.com/RayStar-k/ChatAtlas/v1.0.0/docs/screenshots/android.png" alt="ChatAtlas на Android 15" width="320">
 
 [Авторы фотографий и лицензии](samples/CREDITS.md)
 

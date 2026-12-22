@@ -1,7 +1,0 @@
-<Project>
-  <!-- Only test projects opt in to these external fixtures. -->
-  <ItemGroup Condition="'$(IncludeChatSamples)' == 'true'">
-    <Content Include="$(MSBuildThisFileDirectory)samples/**/*"
-             Link="samples/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-</Project>

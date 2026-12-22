@@ -23,9 +23,9 @@ if [[ "$rid" == win-x64 ]]; then
     test -f "$out/libvlc/win-x64/libvlc.dll"
     test -d "$out/libvlc/win-x64/plugins"
 fi
-cp docs/START.txt "$out/"
+cp START.txt "$out/"
 mkdir -p "$out/licenses"
-cp docs/licenses/* "$out/licenses/"
+cp licenses/* "$out/licenses/"
 cd "$out/.."
 if [[ $rid == win-x64 ]]; then
     zip -qr -FS "ChatAtlas-$rid.zip" "ChatAtlas-$rid"

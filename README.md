@@ -4,9 +4,9 @@ ChatAtlas открывает локальный экспорт WhatsApp из TXT
 
 [Android APK](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas.apk) · [Windows x64](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas-win-x64.zip) · [Linux AppImage](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas-x86_64.AppImage) · [Linux tar.gz](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas-linux-x64.tar.gz) · [Все файлы релиза](https://github.com/RayStar-k/ChatAtlas/releases/latest)
 
-[Примеры чатов](samples/) · [Поиск и навигация](docs/DEMO.md) · [Примеры на C#](docs/DEMO.ipynb)
+[Примеры чатов](samples/) · [Сборка для Android](ANDROID.md)
 
-![Окно ChatAtlas с фотографией из переписки «Выходные в Карелии»](docs/screenshots/chat.png)
+![Окно ChatAtlas с фотографией из переписки «Выходные в Карелии»](https://raw.githubusercontent.com/RayStar-k/ChatAtlas/v1.0.0/docs/screenshots/chat.png)
 
 ## Быстрый запуск
 
@@ -29,7 +29,7 @@ chmod +x ChatAtlas-x86_64.AppImage
 dotnet run --project src/ChatAtlas.Desktop
 ```
 
-Для того же запуска можно использовать `./run.sh` в Linux или `run.cmd` в Windows. В Visual Studio 2026 откройте `ChatAtlas.slnx` и выберите запускаемым проектом `ChatAtlas.Desktop`.
+Для того же запуска можно использовать `./run.sh` в Linux или `run.cmd` в Windows. В Visual Studio откройте [ChatAtlas.Desktop.csproj](src/ChatAtlas.Desktop/ChatAtlas.Desktop.csproj).
 
 Без параметров приложение ждёт выбора чата. Через **Ctrl+O** откройте файл из [папки с чатами](samples) или через **Ctrl+Shift+O** выберите папку Karelia или Studio. Учебные переписки хранятся отдельно от приложения. Чтобы сразу открыть пример с перепиской о C#, выполните
 
@@ -48,7 +48,7 @@ dotnet run --project src/ChatAtlas.Desktop -- samples/demo_chat1.txt
 
 Число рядом с разделом показывает количество записей во всём чате. Сообщение с тремя адресами считается одной записью в «Ссылках». В сводке консольного клиента считаются отдельные адреса.
 
-![Поиск Where и подсветка кода в исходном примере, тёмная тема](docs/screenshots/code.png)
+![Поиск Where и подсветка кода в исходном примере, тёмная тема](https://raw.githubusercontent.com/RayStar-k/ChatAtlas/v1.0.0/docs/screenshots/code.png)
 
 ## Управление
 
@@ -116,7 +116,7 @@ dotnet run --project src/ChatAtlas.Desktop -- --state trip.chatatlas.json
 - Порядок дат определяется по однозначным записям. Если все даты неоднозначны, для дат через косую черту с AM/PM первым считается месяц, иначе — день. Изменить это можно через `--order`.
 - Лимит текста чата — 128 МиБ. В ZIP предпросмотр извлекает выбранные вложения до 512 МиБ каждое во временный каталог. Для более крупных файлов распакуйте ZIP и выберите папку. Поддержка конкретных кодеков зависит от установленного плеера. Для текстового предпросмотра читаются первые 65 536 символов.
 
-## Структура и проверка
+## Структура и сборка
 
 | Каталог | Назначение |
 | --- | --- |
@@ -124,15 +124,14 @@ dotnet run --project src/ChatAtlas.Desktop -- --state trip.chatatlas.json
 | [ChatAtlas.Android](src/ChatAtlas.Android) | Нативный интерфейс Android. [Сборка и подпись APK](ANDROID.md) |
 | [ChatAtlas.Desktop](src/ChatAtlas.Desktop) | Avalonia, виртуализированный список, диалоги, клавиатура и просмотр медиа |
 | [ChatAtlas.Cli](src/ChatAtlas.Cli) | Команды, текстовый вывод и JSON |
-| [tests](tests) | Тесты библиотеки и сценарии интерфейса Avalonia Headless на xUnit |
 | [samples](samples) | Дополнительные примеры с вложениями и [авторы фотографий](samples/CREDITS.md) |
 
 ```sh
-dotnet build ChatAtlas.slnx -c Release
-dotnet test ChatAtlas.slnx -c Release --no-build
+dotnet build src/ChatAtlas.Desktop -c Release
+dotnet build src/ChatAtlas.Cli -c Release
 ```
 
-Тестам не нужен графический сеанс. Для сборки архивов установите `zip`, `tar` и `gzip`. В Bash запустите `./scripts/publish.sh win-x64` или `./scripts/publish.sh linux-x64`. Результат появится в папке `artifacts`.
+Для сборки архивов установите `zip`, `tar` и `gzip`. В Bash запустите `./scripts/publish.sh win-x64` или `./scripts/publish.sh linux-x64`. Результат появится в папке `artifacts`. В архив входят [лицензии компонентов](licenses/COMPONENTS.md).
 
 Для сборки AppImage в Linux x64 установите [appimagetool](https://github.com/AppImage/appimagetool/releases) и выполните `./publish-appimage.sh`. При необходимости укажите путь к утилите в `APPIMAGETOOL`, а к локальному файлу `runtime-x86_64` — в `APPIMAGE_RUNTIME`. Скрипт соберёт Linux-версию и создаст `artifacts/ChatAtlas-x86_64.AppImage`.
 

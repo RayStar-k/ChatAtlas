@@ -3,6 +3,11 @@ obj/
 TestResults/
 artifacts/
 tmp/
+docs/
+tests/
+*.slnx
+Directory.Build.*
+global.json
 *.pdb
 *.log
 *.zip
@@ -33,6 +38,5 @@ local.properties
 Thumbs.db
 Desktop.ini
 
-**/docs/assignment/
 *.chatatlas.json
 *.mp4
