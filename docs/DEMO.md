@@ -1,6 +1,6 @@
 # Поиск и навигация в ChatAtlas
 
-Запустите приложение из каталога `ChatAtlas` командой `dotnet run --project src/ChatAtlas.Desktop`. Для примеров подойдут три переписки из [samples](../samples).
+Запустите приложение из корня репозитория командой `dotnet run --project src/ChatAtlas.Desktop`. Для примеров подойдут три переписки из [samples](../samples).
 
 ## 1. Вложения и навигация
 
@@ -24,7 +24,7 @@
 
 ## 3. Проверка без графического интерфейса
 
-Из папки `ChatAtlas` запустите
+Из корня репозитория запустите
 
 ```sh
 dotnet run --project src/ChatAtlas.Cli -- summary samples/demo_chat1.txt

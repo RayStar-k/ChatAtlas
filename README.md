@@ -2,15 +2,28 @@
 
 ChatAtlas открывает локальный экспорт WhatsApp из TXT, папки или ZIP. Можно искать сообщения по дате и автору, просматривать вложения и возвращаться к найденным местам по закладкам. Вход в WhatsApp не нужен.
 
+[Android APK](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas.apk) · [Windows x64](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas-win-x64.zip) · [Linux AppImage](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas-x86_64.AppImage) · [Linux tar.gz](https://github.com/RayStar-k/ChatAtlas/releases/latest/download/ChatAtlas-linux-x64.tar.gz) · [Все файлы релиза](https://github.com/RayStar-k/ChatAtlas/releases/latest)
+
 [Примеры чатов](samples/) · [Поиск и навигация](docs/DEMO.md) · [Примеры на C#](docs/DEMO.ipynb)
 
 ![Окно ChatAtlas с фотографией из переписки «Выходные в Карелии»](docs/screenshots/chat.png)
 
 ## Быстрый запуск
 
-**Готовая сборка.** Распакуйте архив целиком. В Windows x64 запустите `ChatAtlas.Desktop.exe`, в Linux x64 — `./ChatAtlas.Desktop`. Среда .NET входит в сборку. В Windows сохраните рядом папку `libvlc`. В Linux для встроенного плеера нужны VLC 3, библиотека `libvlc.so.5` и соответствующие плагины. Без плеера доступны просмотр текста и фотографий, поиск, сохранение копий и открытие медиа во внешнем приложении.
+**Android 7.0 и новее.** Установите `ChatAtlas.apk` на устройство с процессором ARM64 или x86-64. [Первый запуск и сборка APK](ANDROID.md).
 
-**Из исходников.** Установите .NET 10 SDK. При первой сборке нужен доступ к NuGet. В папке `ChatAtlas` выполните
+**Linux x64, AppImage.** В папке загрузок выполните
+
+```sh
+chmod +x ChatAtlas-x86_64.AppImage
+./ChatAtlas-x86_64.AppImage
+```
+
+Для запуска из терминала без графического интерфейса используйте `./ChatAtlas-x86_64.AppImage --cli --help`. Если в системе нет FUSE, добавьте `--appimage-extract-and-run` сразу после имени файла.
+
+**Архив для Windows или Linux.** Распакуйте архив целиком. В Windows x64 запустите `ChatAtlas.Desktop.exe`, в Linux x64 — `./ChatAtlas.Desktop`. Среда .NET входит в сборку. В Windows сохраните рядом папку `libvlc`. В Linux для встроенного плеера нужны VLC 3, библиотека `libvlc.so.5` и соответствующие плагины. Без плеера доступны просмотр текста и фотографий, поиск, сохранение копий и открытие медиа во внешнем приложении.
+
+**Из исходников.** Установите .NET 10 SDK. При первой сборке нужен доступ к NuGet. В корне репозитория выполните
 
 ```sh
 dotnet run --project src/ChatAtlas.Desktop
@@ -64,7 +77,7 @@ dotnet run --project src/ChatAtlas.Desktop -- samples/demo_chat1.txt
 
 ## Командная строка
 
-Команды выполняются из папки `ChatAtlas`. В готовой сборке замените `dotnet run --project src/ChatAtlas.Cli --` на `./ChatAtlas.Cli` или `.\ChatAtlas.Cli.exe` и укажите путь к своему экспорту.
+Команды выполняются из корня репозитория. В готовой сборке замените `dotnet run --project src/ChatAtlas.Cli --` на `./ChatAtlas.Cli` или `.\ChatAtlas.Cli.exe` и укажите путь к своему экспорту.
 
 ```sh
 dotnet run --project src/ChatAtlas.Cli -- summary samples/demo_chat1.txt
@@ -108,6 +121,7 @@ dotnet run --project src/ChatAtlas.Desktop -- --state trip.chatatlas.json
 | Каталог | Назначение |
 | --- | --- |
 | [ChatAtlas.Core](src/ChatAtlas.Core) | Библиотека без зависимостей от UI. Модели чата, `IChatParser`, импорт, фильтры, события `ChatNavigator.Changed`, хранение сеансов |
+| [ChatAtlas.Android](src/ChatAtlas.Android) | Нативный интерфейс Android. [Сборка и подпись APK](ANDROID.md) |
 | [ChatAtlas.Desktop](src/ChatAtlas.Desktop) | Avalonia, виртуализированный список, диалоги, клавиатура и просмотр медиа |
 | [ChatAtlas.Cli](src/ChatAtlas.Cli) | Команды, текстовый вывод и JSON |
 | [tests](tests) | Тесты библиотеки и сценарии интерфейса Avalonia Headless на xUnit |
@@ -118,4 +132,8 @@ dotnet build ChatAtlas.slnx -c Release
 dotnet test ChatAtlas.slnx -c Release --no-build
 ```
 
-Тестам не нужен графический сеанс. Для сборки переносимых приложений в Bash запустите `./scripts/publish.sh win-x64` или `./scripts/publish.sh linux-x64`. Результат появится в папке `artifacts`.
+Тестам не нужен графический сеанс. Для сборки архивов установите `zip`, `tar` и `gzip`. В Bash запустите `./scripts/publish.sh win-x64` или `./scripts/publish.sh linux-x64`. Результат появится в папке `artifacts`.
+
+Для сборки AppImage в Linux x64 установите [appimagetool](https://github.com/AppImage/appimagetool/releases) и выполните `./publish-appimage.sh`. При необходимости укажите путь к утилите в `APPIMAGETOOL`, а к локальному файлу `runtime-x86_64` — в `APPIMAGE_RUNTIME`. Скрипт соберёт Linux-версию и создаст `artifacts/ChatAtlas-x86_64.AppImage`.
+
+Для сборки APK запустите `./publish-android.sh` по [инструкции для Android](ANDROID.md). Для остальных сборок Android SDK не нужен.
